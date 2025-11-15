@@ -25,10 +25,10 @@ style_widget = """
                 font-size: 30px;
             }
             QPushButton {
-                border-radius: 40px;
+                border-radius: 30px;
                 padding: 8px 15px;
                 font-size: 40px;
-                min-height: 80px;
+                min-height: 40px;
                 background-color: #3D3233; 
                 color: white;
             }
@@ -376,30 +376,41 @@ class MyWindow(QWidget):
     def _create_buttons_grid(self) -> QGridLayout:
         grid_layout = QGridLayout()
         buttons: list[dict[str, str | int | None | Callable]] = [
-            {'name': 'AC','y': 0, 'x': 0, 'color': "clear", 'func': self.clear_button},
-            {'name': '^', 'y': 0, 'x': 1, 'color': "operation"},
-            {'name': '√', 'y': 0, 'x': 2, 'color': "operation"},
-            {'name': '/', 'y': 0, 'x': 3, 'color': "operation"},
+            {'name': '(', 'y': 0, 'x': 0},
+            {'name': ')', 'y': 0, 'x': 1},
 
-            {'name': '7', 'y': 1, 'x': 0},
-            {'name': '8', 'y': 1, 'x': 1},
-            {'name': '9', 'y': 1, 'x': 2},
-            {'name': '*', 'y': 1, 'x': 3, 'color': "operation"},
 
-            {'name': '4', 'y': 2, 'x': 0},
-            {'name': '5', 'y': 2, 'x': 1},
-            {'name': '6', 'y': 2, 'x': 2},
-            {'name': '-', 'y': 2, 'x': 3, 'color': "operation"},
+            {'name': 'A', 'y': 0, 'x': 4},
+            {'name': 'B', 'y': 1, 'x': 4},
+            {'name': 'C', 'y': 2, 'x': 4},
+            {'name': 'D', 'y': 3, 'x': 4},
+            {'name': 'E', 'y': 4, 'x': 4},
+            {'name': 'F', 'y': 5, 'x': 4},
 
-            {'name': '1', 'y': 3, 'x': 0},
-            {'name': '2', 'y': 3, 'x': 1},
-            {'name': '3', 'y': 3, 'x': 2, 'func': self.add_number},
-            {'name': '+', 'y': 3, 'x': 3, 'color': "operation"},
+            {'name': 'AC','y': 1, 'x': 0, 'color': "clear", 'func': self.clear_button},
+            {'name': '^', 'y': 1, 'x': 1, 'color': "operation"},
+            {'name': '√', 'y': 1, 'x': 2, 'color': "operation"},
+            {'name': '/', 'y': 1, 'x': 3, 'color': "operation"},
 
-            {'name': '0', 'y': 4, 'x': 0},
-            {'name': '.', 'y': 4, 'x': 1},
-            {'name': 'C', 'y': 4, 'x': 2, 'func': self.clear_button},
-            {'name': '=', 'y': 4, 'x': 3, 'color': "solve", 'func': self.solve_button},
+            {'name': '7', 'y': 2, 'x': 0},
+            {'name': '8', 'y': 2, 'x': 1},
+            {'name': '9', 'y': 2, 'x': 2},
+            {'name': '*', 'y': 2, 'x': 3, 'color': "operation"},
+
+            {'name': '4', 'y': 3, 'x': 0},
+            {'name': '5', 'y': 3, 'x': 1},
+            {'name': '6', 'y': 3, 'x': 2},
+            {'name': '-', 'y': 3, 'x': 3, 'color': "operation"},
+
+            {'name': '1', 'y': 4, 'x': 0},
+            {'name': '2', 'y': 4, 'x': 1},
+            {'name': '3', 'y': 4, 'x': 2, 'func': self.add_number},
+            {'name': '+', 'y': 4, 'x': 3, 'color': "operation"},
+
+            {'name': '0', 'y': 5, 'x': 0},
+            {'name': '.', 'y': 5, 'x': 1},
+            {'name': 'C', 'y': 5, 'x': 2, 'func': self.clear_button},
+            {'name': '=', 'y': 5, 'x': 3, 'color': "solve", 'func': self.solve_button},
         ]
         for button in buttons:
             name = button["name"]
